@@ -1,4 +1,4 @@
-import {memo, useCallback, useMemo} from 'react'
+import {memo, useCallback, useMemo, useEffect} from 'react'
 
 import {Panel} from './panels/Panel'
 import {PanelResizer} from './panels/PanelResizer'
@@ -33,6 +33,10 @@ export function usePresentationNavigator(
 
     return () => setNavigatorEnabled((enabled) => !enabled)
   }, [navigatorProvided, setNavigatorEnabled])
+
+  useEffect(() => {
+    console.log('navigator', navigatorProvided, _navigatorEnabled)
+  }, [_navigatorEnabled, navigatorProvided])
 
   const Component = useCallback(
     function PresentationNavigator() {
