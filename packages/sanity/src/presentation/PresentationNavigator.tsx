@@ -18,14 +18,14 @@ export interface UsePresentationNavigatorState {
 
 /** @internal */
 export function usePresentationNavigator(
-  props: UsePresentationNavigatorProps,
+  props: UsePresentationNavigatorProps
 ): [UsePresentationNavigatorState, () => React.JSX.Element] {
   const {unstable_navigator} = props
 
   const navigatorProvided = !!unstable_navigator?.component
   const [_navigatorEnabled, setNavigatorEnabled] = useLocalState<boolean>(
     'presentation/navigator',
-    navigatorProvided,
+    navigatorProvided
   )
   const navigatorEnabled = navigatorProvided ? _navigatorEnabled : false
   const toggleNavigator = useMemo(() => {
@@ -35,14 +35,15 @@ export function usePresentationNavigator(
   }, [navigatorProvided, setNavigatorEnabled])
 
   useEffect(() => {
-    console.log('navigator', navigatorProvided, _navigatorEnabled)
+    alert(JSON.stringify(navigatorProvided))
+    alert(JSON.stringify(_navigatorEnabled))
   }, [_navigatorEnabled, navigatorProvided])
 
   const Component = useCallback(
     function PresentationNavigator() {
       return <>{navigatorEnabled && <Navigator {...unstable_navigator!} />}</>
     },
-    [navigatorEnabled, unstable_navigator],
+    [navigatorEnabled, unstable_navigator]
   )
 
   return [{navigatorEnabled, toggleNavigator}, Component]
